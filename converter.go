@@ -402,8 +402,9 @@ func toTOCData(t *TOC) *pipeline.TOCData {
 		maxDepth = DefaultTOCMaxDepth
 	}
 	return &pipeline.TOCData{
-		Title:    t.Title,
-		MinDepth: minDepth,
-		MaxDepth: maxDepth,
+		Title:            t.Title,
+		MinDepth:         minDepth,
+		MaxDepth:         maxDepth,
+		DisableNumbering: t.DisableNumbering,
 	}
 }

@@ -11,9 +11,10 @@ import (
 
 // TOCData holds TOC configuration for injection.
 type TOCData struct {
-	Title    string
-	MinDepth int // Minimum heading level (default: 2, skips H1)
-	MaxDepth int // Maximum heading level (default: 3)
+	Title            string
+	MinDepth         int  // Minimum heading level (default: 2, skips H1)
+	MaxDepth         int  // Maximum heading level (default: 3)
+	DisableNumbering bool // true = list headings verbatim, without auto-numbering
 }
 
 // TOCInjector defines the contract for TOC injection into HTML.
@@ -124,7 +125,7 @@ func (n *numberingState) next(level int) (numStr string, effectiveDepth int) {
 
 // generateNumberedTOC creates HTML for a numbered table of contents.
 // Uses <div> elements instead of <ul>/<li> to avoid CSS list-style conflicts.
-func generateNumberedTOC(headings []headingInfo, title string) string {
+func generateNumberedTOC(headings []headingInfo, title string, disableNumbering bool) string {
 	if len(headings) == 0 {
 		return ""
 	}
@@ -162,7 +163,7 @@ func generateNumberedTOC(headings []headingInfo, title string) string {
 		buf.WriteString(`><a href="#`)
 		buf.WriteString(html.EscapeString(h.ID))
 		buf.WriteString(`">`)
-		if leadingNumberPattern.MatchString(h.Text) {
+		if disableNumbering || leadingNumberPattern.MatchString(h.Text) {
 			buf.WriteString(html.EscapeString(h.Text))
 		} else {
 			buf.WriteString(num)
@@ -203,7 +204,7 @@ func (t *TOCInjection) InjectTOC(ctx context.Context, htmlContent string, data *
 	}
 
 	// Generate TOC HTML
-	tocHTML := generateNumberedTOC(headings, data.Title)
+	tocHTML := generateNumberedTOC(headings, data.Title, data.DisableNumbering)
 	if tocHTML == "" {
 		return htmlContent, nil
 	}

@@ -1010,12 +1010,13 @@ func TestGenerateNumberedTOC(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name            string
-		headings        []headingInfo
-		title           string
-		wantEmpty       bool
-		wantContains    []string
-		wantNotContains []string
+		name             string
+		headings         []headingInfo
+		title            string
+		disableNumbering bool
+		wantEmpty        bool
+		wantContains     []string
+		wantNotContains  []string
 	}{
 		{
 			name:      "nil headings returns empty",
@@ -1043,6 +1044,23 @@ func TestGenerateNumberedTOC(t *testing.T) {
 				`href="#intro"`,
 				`1. Introduction`,
 				`</nav>`,
+			},
+		},
+		{
+			name: "disableNumbering lists headings verbatim",
+			headings: []headingInfo{
+				{Level: 1, ID: "intro", Text: "Introduction"},
+				{Level: 1, ID: "core", Text: "1. The core idea"},
+			},
+			title:            "Contents",
+			disableNumbering: true,
+			wantContains: []string{
+				`>Introduction</a>`,
+				`>1. The core idea</a>`,
+			},
+			wantNotContains: []string{
+				`1. Introduction`,
+				`2. 1. The core idea`,
 			},
 		},
 		{
@@ -1153,7 +1171,7 @@ func TestGenerateNumberedTOC(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			got := generateNumberedTOC(tt.headings, tt.title)
+			got := generateNumberedTOC(tt.headings, tt.title, tt.disableNumbering)
 
 			if tt.wantEmpty {
 				if got != "" {
