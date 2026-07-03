@@ -105,16 +105,37 @@ h1 {
   break-before: page;
   page-break-before: always;
 }
-/* Exception: no break before the document's first H1. Covers the plain
-   case (first element in body) and the injected-page cases: the cover
-   section and the TOC nav already force a break after themselves, so a
-   break-before on the H1 that follows them would print a blank page
-   (Chrome does not collapse consecutive forced breaks). */
-body > h1:first-child,
+/* Exception: no break before the first H1 when it is body's first element. */
+body > h1:first-child {
+  break-before: auto;
+  page-break-before: auto;
+}
+`)
+		if !pb.Duplex {
+			buf.WriteString(`
+/* Exception: the cover section and the TOC nav already force a break
+   after themselves, so a break-before on the H1 that follows them would
+   print a blank page (Chrome does not collapse consecutive forced
+   breaks). Suppressed under Duplex, which wants exactly that blank verso. */
 span[data-cover-end] + h1,
 nav.toc + h1 {
   break-before: auto;
   page-break-before: auto;
+}
+`)
+		}
+	}
+
+	if pb != nil && pb.Duplex {
+		buf.WriteString(`
+/* Duplex: cover and TOC keep their own sheet. Forcing a break on the
+   element that follows them, on top of their own break-after, makes
+   Chrome emit a blank verso — so the next content starts on the front
+   of a fresh sheet when printing double-sided. */
+span[data-cover-end] + *,
+nav.toc + * {
+  break-before: page;
+  page-break-before: always;
 }
 `)
 	}

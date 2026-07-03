@@ -337,7 +337,6 @@ func TestBuildPageBreaksCSS(t *testing.T) {
 				"h1 {",
 				"break-before: page",
 				"page-break-before: always",
-				"/* Exception: no break before the document's first H1.",
 				"body > h1:first-child",
 				"span[data-cover-end] + h1",
 				"nav.toc + h1",
@@ -345,6 +344,20 @@ func TestBuildPageBreaksCSS(t *testing.T) {
 			wantNotContain: []string{
 				"/* Page breaks: before H2 */",
 				"/* Page breaks: before H3 */",
+				"span[data-cover-end] + *",
+			},
+		},
+		{
+			name:       "Duplex keeps cover and TOC on their own sheet",
+			pageBreaks: &PageBreaks{BeforeH1: true, Duplex: true},
+			wantContains: []string{
+				"body > h1:first-child",
+				"span[data-cover-end] + *",
+				"nav.toc + *",
+			},
+			wantNotContain: []string{
+				"span[data-cover-end] + h1",
+				"nav.toc + h1",
 			},
 		},
 		{

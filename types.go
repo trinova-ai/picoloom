@@ -104,8 +104,11 @@ type PageBreaks struct {
 	BeforeH1 bool // Page break before H1 headings (default: false)
 	BeforeH2 bool // Page break before H2 headings (default: false)
 	BeforeH3 bool // Page break before H3 headings (default: false)
-	Orphans  int  // Min lines at page bottom (default: 2, range: 1-5)
-	Widows   int  // Min lines at page top (default: 2, range: 1-5)
+	Duplex   bool // Cover and TOC keep their own sheet: insert a blank verso
+	// after them so body content starts on a fresh sheet when printing
+	// double-sided (default: false — no blank pages, reads better on screen)
+	Orphans int // Min lines at page bottom (default: 2, range: 1-5)
+	Widows  int // Min lines at page top (default: 2, range: 1-5)
 }
 
 // Validate checks that page break settings are valid.
