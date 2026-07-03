@@ -105,8 +105,14 @@ h1 {
   break-before: page;
   page-break-before: always;
 }
-/* Exception: no break before first H1 if it's first element in body */
-body > h1:first-child {
+/* Exception: no break before the document's first H1. Covers the plain
+   case (first element in body) and the injected-page cases: the cover
+   section and the TOC nav already force a break after themselves, so a
+   break-before on the H1 that follows them would print a blank page
+   (Chrome does not collapse consecutive forced breaks). */
+body > h1:first-child,
+span[data-cover-end] + h1,
+nav.toc + h1 {
   break-before: auto;
   page-break-before: auto;
 }

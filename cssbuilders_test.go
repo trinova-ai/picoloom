@@ -337,8 +337,10 @@ func TestBuildPageBreaksCSS(t *testing.T) {
 				"h1 {",
 				"break-before: page",
 				"page-break-before: always",
-				"/* Exception: no break before first H1 if it's first element in body */",
+				"/* Exception: no break before the document's first H1.",
 				"body > h1:first-child",
+				"span[data-cover-end] + h1",
+				"nav.toc + h1",
 			},
 			wantNotContain: []string{
 				"/* Page breaks: before H2 */",
