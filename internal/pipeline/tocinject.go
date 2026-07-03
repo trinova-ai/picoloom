@@ -35,6 +35,10 @@ var headingPattern = regexp.MustCompile(`(?is)<h([1-6])[^>]*\bid="([^"]*)"[^>]*>
 // htmlTagPattern matches HTML tags for stripping from heading text.
 var htmlTagPattern = regexp.MustCompile(`<[^>]*>`)
 
+// leadingNumberPattern detects headings that already include numbering (e.g., "1. Intro", "2.3 Title", "2.3. Title", "1) Intro").
+// Requires a dot/paren delimiter to avoid plain numeric prefixes.
+var leadingNumberPattern = regexp.MustCompile(`^(?:\d+(?:\.\d+)+\.?|\d+[.)])\s+`)
+
 // stripHTMLTags removes HTML tags from a string, decodes HTML entities,
 // and trims whitespace. Decoding entities is essential to avoid double-encoding
 // when the text is later escaped for HTML output (e.g., in TOC generation).
@@ -153,9 +157,13 @@ func generateNumberedTOC(headings []headingInfo, title string) string {
 		buf.WriteString(`><a href="#`)
 		buf.WriteString(html.EscapeString(h.ID))
 		buf.WriteString(`">`)
-		buf.WriteString(num)
-		buf.WriteString(` `)
-		buf.WriteString(html.EscapeString(h.Text))
+		if leadingNumberPattern.MatchString(h.Text) {
+			buf.WriteString(html.EscapeString(h.Text))
+		} else {
+			buf.WriteString(num)
+			buf.WriteString(` `)
+			buf.WriteString(html.EscapeString(h.Text))
+		}
 		buf.WriteString(`</a></div>`)
 	}
 

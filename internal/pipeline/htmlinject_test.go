@@ -1010,11 +1010,12 @@ func TestGenerateNumberedTOC(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name         string
-		headings     []headingInfo
-		title        string
-		wantEmpty    bool
-		wantContains []string
+		name            string
+		headings        []headingInfo
+		title           string
+		wantEmpty       bool
+		wantContains    []string
+		wantNotContains []string
 	}{
 		{
 			name:      "nil headings returns empty",
@@ -1042,6 +1043,20 @@ func TestGenerateNumberedTOC(t *testing.T) {
 				`href="#intro"`,
 				`1. Introduction`,
 				`</nav>`,
+			},
+		},
+		{
+			name: "pre-numbered heading avoids double numbering",
+			headings: []headingInfo{
+				{Level: 1, ID: "intro", Text: "1. Inleiding & Deelnemers"},
+			},
+			title: "",
+			wantContains: []string{
+				`href="#intro"`,
+				`1. Inleiding &amp; Deelnemers`,
+			},
+			wantNotContains: []string{
+				`1. 1. Inleiding`,
 			},
 		},
 		{
@@ -1154,6 +1169,12 @@ func TestGenerateNumberedTOC(t *testing.T) {
 			for _, want := range tt.wantContains {
 				if !strings.Contains(got, want) {
 					t.Errorf("generateNumberedTOC() missing %q\nGot:\n%s", want, got)
+				}
+			}
+
+			for _, want := range tt.wantNotContains {
+				if strings.Contains(got, want) {
+					t.Errorf("generateNumberedTOC() should not contain %q\nGot:\n%s", want, got)
 				}
 			}
 		})
