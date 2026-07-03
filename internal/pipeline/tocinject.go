@@ -133,9 +133,14 @@ func generateNumberedTOC(headings []headingInfo, title string) string {
 	buf.WriteString(`<nav class="toc">`)
 
 	if title != "" {
-		buf.WriteString(`<h2 class="toc-title">`)
+		// Use a div, not a heading: the TOC title labels a nav region and must
+		// stay out of the document's h1-h6 hierarchy. Otherwise Chrome's PDF
+		// outline (GenerateDocumentOutline) emits it as a top-level bookmark
+		// sitting beside the real document title. Styling is class-based
+		// (.toc-title), so the rendered appearance is unchanged.
+		buf.WriteString(`<div class="toc-title">`)
 		buf.WriteString(html.EscapeString(title))
-		buf.WriteString(`</h2>`)
+		buf.WriteString(`</div>`)
 	}
 
 	buf.WriteString(`<div class="toc-list">`)

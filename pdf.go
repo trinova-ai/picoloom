@@ -318,6 +318,10 @@ func (r *rodRenderer) buildPDFOptions(opts *pdfOptions) *proto.PagePrintToPDF {
 		MarginLeft:      toFloatPtr(margin),
 		MarginRight:     toFloatPtr(margin),
 		PrintBackground: true,
+		// Embed a real PDF outline (viewer sidebar bookmarks) built by Chrome
+		// from the document's h1-h6 structure. Chrome's printToPDF omits this by
+		// default, which is why the rendered Contents page had no matching outline.
+		GenerateDocumentOutline: true,
 	}
 
 	if hasFooter {

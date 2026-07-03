@@ -1037,7 +1037,7 @@ func TestGenerateNumberedTOC(t *testing.T) {
 			title: "Table of Contents",
 			wantContains: []string{
 				`<nav class="toc">`,
-				`<h2 class="toc-title">Table of Contents</h2>`,
+				`<div class="toc-title">Table of Contents</div>`,
 				`<div class="toc-list">`,
 				`<div class="toc-item">`,
 				`href="#intro"`,
