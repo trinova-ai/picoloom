@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alnah/picoloom/v2"
+	"github.com/trinova-ai/picoloom/v2"
 )
 
 // Example demonstrates basic markdown to HTML conversion.
