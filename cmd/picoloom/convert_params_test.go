@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
-	picoloom "github.com/alnah/picoloom/v2"
-	"github.com/alnah/picoloom/v2/internal/dateutil"
-	"github.com/alnah/picoloom/v2/internal/fileutil"
+	picoloom "github.com/trinova-ai/picoloom/v2"
+	"github.com/trinova-ai/picoloom/v2/internal/dateutil"
+	"github.com/trinova-ai/picoloom/v2/internal/fileutil"
 )
 
 // ---------------------------------------------------------------------------

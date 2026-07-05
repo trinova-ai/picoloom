@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alnah/picoloom/v2/internal/assets"
-	"github.com/alnah/picoloom/v2/internal/fileutil"
+	"github.com/trinova-ai/picoloom/v2/internal/assets"
+	"github.com/trinova-ai/picoloom/v2/internal/fileutil"
 )
 
 // Page size constants.

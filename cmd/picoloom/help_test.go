@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	picoloom "github.com/alnah/picoloom/v2"
+	picoloom "github.com/trinova-ai/picoloom/v2"
 )
 
 // ---------------------------------------------------------------------------

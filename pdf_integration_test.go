@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alnah/picoloom/v2/internal/pipeline"
+	"github.com/trinova-ai/picoloom/v2/internal/pipeline"
 )
 
 // ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/alnah/picoloom/v2/internal/config"
+	"github.com/trinova-ai/picoloom/v2/internal/config"
 )
 
 const (

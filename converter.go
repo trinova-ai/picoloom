@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/alnah/picoloom/v2/internal/assets"
-	"github.com/alnah/picoloom/v2/internal/pipeline"
-	"github.com/alnah/picoloom/v2/internal/styleinput"
+	"github.com/trinova-ai/picoloom/v2/internal/assets"
+	"github.com/trinova-ai/picoloom/v2/internal/pipeline"
+	"github.com/trinova-ai/picoloom/v2/internal/styleinput"
 )
 
 // Compile-time interface implementation checks.

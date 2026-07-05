@@ -9,8 +9,8 @@ import (
 	"context"
 	"fmt"
 
-	picoloom "github.com/alnah/picoloom/v2"
-	"github.com/alnah/picoloom/v2/internal/config"
+	picoloom "github.com/trinova-ai/picoloom/v2"
+	"github.com/trinova-ai/picoloom/v2/internal/config"
 )
 
 // ---------------------------------------------------------------------------
